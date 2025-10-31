@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+///////// ==>1. finding the total budget
+        const people1 = [
+            { name: "John", age: 21, budget: 23000 },
+            { name: "Steve", age: 32, budget: 40000 },
+            { name: "Martin", age: 16, budget: 2700 }
+        ];
+
+        const people12 = [
+        { name: "John", age: 21, budget: 29000 },
+        { name: "Steve", age: 32, budget: 32000 },
+        { name: "Martin", age: 16, budget: 1600 }
+        ];
+
+        // Total budget for people1
+        let total1 = 0;
+        for (let i = 0; i < people1.length; i++) {
+        total1 += people1[i].budget;
+        }
+        console.log("Total budget for people1:", total1); 
+        // Total budget for people12
+        let total2 = 0;
+        for (let i = 0; i < people12.length; i++) {
+        total2 += people12[i].budget;
+        }
+        console.log("Total budget for people12:", total2); 
+
+////////==> 2.display book name according to author
+        var library = [
+            { author: 'Bill Gates', title: 'The Road Ahead', readingStatus: true },
+            { author: 'Steve Jobs', title: 'Walter Isaacson', readingStatus: true },
+            { author: 'Suzanne Collins', title: 'Mockingjay: The Final Book of The Hunger Games', readingStatus: false }
+        ];
+
+        for (let i = 0; i < library.length; i++) {
+            let book = library[i];
+
+        if (book.readingStatus === true) {
+            console.log(`Already read '${book.author}' by ${book.title}.`);
+        } else {
+            console.log(`You still need to read '${book.title}' by ${book.author}.`);
+        }
+        }
+
+ /////////// ==>3. using comapre opertor compare 2 objects
+        let obj1 = { a: 1, b: 2 };
+        let obj2 = { a: 1, b: 2 };
+
+        let obj3 = { a: 2, b: 2 };
+        let obj4 = { a: 1, b: 2 };
+
+        let obj5 = {};
+        let obj6 = {};
+
+        // Function logic (without declaring a function)
+        let isEqual1 = JSON.stringify(obj1) === JSON.stringify(obj2);
+        let isEqual2 = JSON.stringify(obj3) === JSON.stringify(obj4);
+        let isEqual3 = JSON.stringify(obj5) === JSON.stringify(obj6);
+
+        console.log(isEqual1); 
+        console.log(isEqual2); 
+        console.log(isEqual3); 
+
+/////////////==> 4.
+        ///// 1* add new property
+        const person1 = { 
+           name: 'Alex', 
+           address: '15th Park Avenue', 
+           age: 43 
+        };
+
+        // Add new property
+        person1.salary = 123455;
+
+        console.log(person1);
+
+        // Print message
+        console.log(`${person1.name} has age ${person1.age} and he has salary ${person1.salary}`);
+
+///////==> 4. 2* Set salary of person2 equal to salary of person1
+        const person2 = { 
+           name: 'Bob', 
+           address: 'Canada', 
+           age: 53 
+        };
+
+            // Set salary of person2 to person1's salary
+        person2.salary = person1.salary;
+
+        console.log(person2);
+
+////////////////==> 5.Generate a 10-digit Alpha-Numeric Coupon
+        let characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        let coupon = "";
+
+        for (let i = 0; i < 10; i++) {
+        let randomIndex = Math.floor(Math.random() * characters.length);
+        coupon += characters[randomIndex];
+        }
+
+        console.log("Generated Coupon:", coupon);
+
+/////////////==>// 6.Display Current Time in HH:MM:SS Format
+        let now = new Date();
+
+        let hours = now.getHours().toString().padStart(2, '0');
+        let minutes = now.getMinutes().toString().padStart(2, '0');
+        let seconds = now.getSeconds().toString().padStart(2, '0');
+
+        let currentTime = `${hours}:${minutes}:${seconds}`;
+
+        console.log("Current Time:", currentTime);
+
+/////////////==> 7.Return the Day of the Week for a Given Date
+        let inputDate = new Date("2024-11-18");
+
+        let days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        let dayName = days[inputDate.getDay()];
+
+        console.log("Day of the week:", dayName);
+
+///////////==> 8.Generate a Random Hexadecimal Color Code
+        let hexChars = "0123456789ABCDEF";
+        let color = "#";
+
+        for (let i = 0; i < 6; i++) {
+        color += hexChars[Math.floor(Math.random() * 16)];
+        }
+
+        console.log("Random Hex Color:", color);
+
+
+///////////==> 9.Generate a Random Floating-Point Number Between Two Numbers
+        let min = 5;
+        let max = 15;
+
+        let randomFloat = Math.random() * (max - min) + min;
+
+        console.log("Random Float:", randomFloat);
+
+
+//////////////==> 10.Return the First and Last Day of the Current Month
+        let date = new Date();
+
+        let firstDay = new Date(date.getFullYear(), date.getMonth(), 1);
+        let lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+
+        console.log("First Day of Month:", firstDay.toDateString());
+        console.log("Last Day of Month:", lastDay.toDateString());
+    </script>
+</body>
+</html>
